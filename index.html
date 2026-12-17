@@ -169,27 +169,33 @@
           <p class="eyebrow">Our work</p>
           <h2>Past projects</h2>
         </div>
-        <!-- EDIT: for each project, replace both image files (600px thumb + 1600px large),
-             the alt text, and the caption. data-full = large image shown in the lightbox. -->
+        <!-- EDIT: one card per project. Cover thumb = images/projects/project-N-600.jpg.
+             Clicking opens a slideshow of images/projects/<data-set>/01.jpg ... NN.jpg, where NN = data-count. -->
         <ul class="gallery">
-          <li><a href="images/projects/project-1-1600.jpg" data-full="images/projects/project-1-1600.jpg">
-            <img src="images/projects/project-1-600.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Kitchen with marble island and pendant lights">
-            <span class="caption"><strong>[Project Name 1]</strong> [Location · Year]</span></a></li>
-          <li><a href="images/projects/project-2-1600.jpg" data-full="images/projects/project-2-1600.jpg">
-            <img src="images/projects/project-2-600.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Custom wine cellar racks">
-            <span class="caption"><strong>[Project Name 2]</strong> [Location · Year]</span></a></li>
-          <li><a href="images/projects/project-3-1600.jpg" data-full="images/projects/project-3-1600.jpg">
-            <img src="images/projects/project-3-600.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Balcony with glass railing and wood soffit">
-            <span class="caption"><strong>[Project Name 3]</strong> [Location · Year]</span></a></li>
-          <li><a href="images/projects/project-4-1600.jpg" data-full="images/projects/project-4-1600.jpg">
-            <img src="images/projects/project-4-600.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Open great room with timber ceiling">
-            <span class="caption"><strong>[Project Name 4]</strong> [Location · Year]</span></a></li>
-          <li><a href="images/projects/project-5-1600.jpg" data-full="images/projects/project-5-1600.jpg">
-            <img src="images/projects/project-5-600.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Walk-in closet with custom dark millwork">
-            <span class="caption"><strong>[Project Name 5]</strong> [Location · Year]</span></a></li>
-          <li><a href="images/projects/project-6-1600.jpg" data-full="images/projects/project-6-1600.jpg">
-            <img src="images/projects/project-6-600.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Aerial view of roof framing in progress">
-            <span class="caption"><strong>[Project Name 6]</strong> [Location · Year]</span></a></li>
+          <li><a href="images/projects/muskoka/01.jpg" data-set="muskoka" data-count="15">
+            <img src="images/projects/project-1-600.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Timber great room in a Muskoka lake house">
+            <span class="count">15 photos</span>
+            <span class="caption"><strong>Muskoka Lakefront Homes</strong> Muskoka, Ontario</span></a></li>
+          <li><a href="images/projects/bahamas-homes/01.jpg" data-set="bahamas-homes" data-count="6">
+            <img src="images/projects/project-2-600.jpg" width="600" height="450" loading="lazy" decoding="async" alt="White two-storey home with glass balcony">
+            <span class="count">6 photos</span>
+            <span class="caption"><strong>Coastal Homes</strong> [Location · Year]</span></a></li>
+          <li><a href="images/projects/interiors/01.jpg" data-set="interiors" data-count="5">
+            <img src="images/projects/project-3-600.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Kitchen with marble island and pendant lights">
+            <span class="count">5 photos</span>
+            <span class="caption"><strong>Kitchens &amp; Interiors</strong> [Location · Year]</span></a></li>
+          <li><a href="images/projects/millwork/01.jpg" data-set="millwork" data-count="11">
+            <img src="images/projects/project-4-600.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Custom wine cellar racks">
+            <span class="count">11 photos</span>
+            <span class="caption"><strong>Custom Millwork</strong> Closets, wine rooms, vanities &amp; built-ins</span></a></li>
+          <li><a href="images/projects/construction/01.jpg" data-set="construction" data-count="20">
+            <img src="images/projects/project-5-600.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Aerial view of roof framing in progress">
+            <span class="count">20 photos</span>
+            <span class="caption"><strong>Ground-Up Construction</strong> Foundations, block, framing &amp; roofing</span></a></li>
+          <li><a href="images/projects/renders/01.jpg" data-set="renders" data-count="4">
+            <img src="images/projects/project-6-600.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Rendering of a marble kitchen">
+            <span class="count">4 photos</span>
+            <span class="caption"><strong>Design &amp; Renderings</strong> Pre-construction visualisation</span></a></li>
         </ul>
 
         <!-- Testimonials strip. EDIT the quotes, or delete this whole <div> if there are none yet. -->

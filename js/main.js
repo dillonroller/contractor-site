@@ -21,25 +21,32 @@
     a.addEventListener("click", function () { setMenu(false); });
   });
 
-  // Gallery lightbox
+  // Gallery: each card opens a slideshow of that project's photos
   var box = document.querySelector(".lightbox");
   var links = Array.prototype.slice.call(document.querySelectorAll(".gallery a"));
-  if (!box || !box.showModal || !links.length) return; // falls back to opening the image directly
+  if (!box || !box.showModal || !links.length) return; // falls back to opening the cover photo directly
   var img = box.querySelector("img");
   var cap = box.querySelector("figcaption");
-  var i = 0;
+  var photos = [], title = "", i = 0;
 
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
   function show(n) {
-    i = (n + links.length) % links.length;
-    var a = links[i];
-    img.src = a.dataset.full || a.href;
-    img.alt = a.querySelector("img").alt;
-    cap.innerHTML = a.querySelector(".caption").innerHTML;
-    // preload the next one
-    new Image().src = links[(i + 1) % links.length].dataset.full;
+    i = (n + photos.length) % photos.length;
+    img.src = photos[i];
+    cap.innerHTML = title + ' <span class="lb-count">' + (i + 1) + " / " + photos.length + "</span>";
+    if (photos.length > 1) new Image().src = photos[(i + 1) % photos.length]; // preload next
   }
-  links.forEach(function (a, n) {
-    a.addEventListener("click", function (e) { e.preventDefault(); show(n); box.showModal(); });
+  links.forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var set = a.dataset.set, count = parseInt(a.dataset.count, 10) || 1;
+      photos = [];
+      for (var k = 1; k <= count; k++) photos.push(set ? "images/projects/" + set + "/" + pad(k) + ".jpg" : a.href);
+      title = a.querySelector(".caption").innerHTML;
+      img.alt = a.querySelector("img").alt;
+      box.classList.toggle("single", photos.length < 2);
+      show(0); box.showModal();
+    });
   });
   box.querySelector(".lb-close").addEventListener("click", function () { box.close(); });
   box.querySelector(".lb-prev").addEventListener("click", function () { show(i - 1); });
