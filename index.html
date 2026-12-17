@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- EDIT: page title and description (shown in Google results and link previews) -->
-  <title>[Company Name] | General Contractor in Nassau, Bahamas</title>
-  <meta name="description" content="[Company Name] is a licensed general contractor in the Bahamas delivering residential, commercial and hospitality construction on time and on budget since [YEAR].">
-  <meta name="theme-color" content="#1c1f24">
+  <title>[Company Name] | Luxury Builder in the Bahamas &amp; Ontario</title>
+  <meta name="description" content="[Company Name] builds luxury homes, custom millwork and ground-up construction in the Bahamas and Ontario, Canada.">
+  <meta name="theme-color" content="#15202b">
 
   <!-- Open Graph / link previews (WhatsApp, iMessage, Facebook, LinkedIn) -->
   <!-- EDIT: replace https://dillonroller.github.io/contractor-site with the custom domain if one is added -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="[Company Name]">
-  <meta property="og:title" content="[Company Name] | General Contractor in the Bahamas">
-  <meta property="og:description" content="Residential, commercial and hospitality construction across the Bahamas. Built on time, on budget, and to last.">
+  <meta property="og:title" content="[Company Name] | Luxury Builder in the Bahamas &amp; Ontario">
+  <meta property="og:description" content="Luxury homes, custom millwork and ground-up construction in the Bahamas and Ontario, Canada.">
   <meta property="og:url" content="https://dillonroller.github.io/contractor-site/">
   <meta property="og:image" content="https://dillonroller.github.io/contractor-site/images/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="[Company Name] construction in the Bahamas">
+  <meta property="og:image:alt" content="[Company Name] lakefront home in Muskoka, Ontario">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://dillonroller.github.io/contractor-site/">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
@@ -28,7 +28,7 @@
         imagesrcset="images/hero-800.jpg 800w, images/hero-1400.jpg 1400w, images/hero-2000.jpg 2000w" imagesizes="100vw">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/style.css">
 
   <!-- Structured data so Google shows the business correctly. EDIT the values. -->
@@ -49,7 +49,7 @@
       "addressRegion": "New Providence",
       "addressCountry": "BS"
     },
-    "areaServed": "The Bahamas"
+    "areaServed": ["The Bahamas", "Ontario, Canada"]
   }
   </script>
 </head>
@@ -67,6 +67,7 @@
       <nav id="nav" class="nav">
         <a href="#about">About</a>
         <a href="#services">Services</a>
+        <a href="#process">Process</a>
         <a href="#projects">Projects</a>
         <a href="#contact" class="btn btn-sm">Contact us</a>
       </nav>
@@ -83,9 +84,9 @@
            srcset="images/hero-800.jpg 800w, images/hero-1400.jpg 1400w, images/hero-2000.jpg 2000w"
            sizes="100vw" alt="" fetchpriority="high">
       <div class="container hero-content">
-        <p class="eyebrow">General Contractor · Nassau, Bahamas</p>          <!-- EDIT -->
+        <p class="eyebrow">Luxury Builder · Bahamas &amp; Ontario</p>          <!-- EDIT -->
         <h1>[Company Name]</h1>                                               <!-- EDIT -->
-        <p class="tagline">Building the Bahamas. On time, on budget, built to last.</p> <!-- EDIT: one-line tagline -->
+        <p class="tagline">Custom homes, millwork and ground-up construction, from Nassau to Muskoka.</p> <!-- EDIT: one-line tagline -->
         <div class="hero-actions">
           <a href="#contact" class="btn">Contact us</a>
           <a href="#projects" class="btn btn-ghost">See our work</a>
@@ -108,14 +109,29 @@
             <li><strong>Integrity</strong> [Transparent pricing and honest timelines.]</li>
             <li><strong>Community</strong> [Local crews, local suppliers, local pride.]</li>
           </ul>
-        </div>
-        <!-- EDIT: headline numbers -->
-        <dl class="stats">
+          <!-- EDIT: headline numbers. This block stays hidden while any number is still in [brackets]. -->
+          <dl class="stats" data-auto-hide>
           <div><dt>Years in business</dt><dd>[15+]</dd></div>
           <div><dt>Projects completed</dt><dd>[200+]</dd></div>
           <div><dt>Islands served</dt><dd>[6]</dd></div>
           <div><dt>Repeat clients</dt><dd>[85%]</dd></div>
-        </dl>
+          </dl>
+        </div>
+        <figure class="about-photo">
+          <img src="images/about.jpg" width="800" height="1000" loading="lazy" decoding="async" alt="Walk-in closet with dark custom cabinetry and lit shelving">
+        </figure>
+      </div>
+
+      <!-- Where we build -->
+      <div class="container markets">
+        <a class="market" href="#projects" data-open="bahamas-homes">
+          <img src="images/markets/bahamas.jpg" width="900" height="600" loading="lazy" decoding="async" alt="White coastal home framed by palm trees">
+          <span class="market-text"><span class="market-kicker">Where we build</span><strong>The Bahamas</strong>Nassau &amp; the Family Islands</span>
+        </a>
+        <a class="market" href="#projects" data-open="muskoka">
+          <img src="images/markets/ontario.jpg" width="900" height="600" loading="lazy" decoding="async" alt="Aerial view of a lakefront home in Muskoka">
+          <span class="market-text"><span class="market-kicker">Where we build</span><strong>Ontario, Canada</strong>Muskoka lakefront homes &amp; cottages</span>
+        </a>
       </div>
     </section>
 
@@ -162,8 +178,45 @@
       </div>
     </section>
 
+    <!-- ============ 3b. PROCESS ============ -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">How we build</p>
+          <h2>One team, from drawings to keys</h2>   <!-- EDIT -->
+        </div>
+        <!-- EDIT: step text. Photos: images/process/step-N.jpg (720x540) -->
+        <ol class="process">
+          <li>
+            <img src="images/process/step-1.jpg" width="720" height="540" loading="lazy" decoding="async" alt="Rendering of a white kitchen opening onto the ocean">
+            <span class="step-no">01</span>
+            <h3>Design &amp; planning</h3>
+            <p>Renderings, budgets and schedules agreed before ground is broken.</p>
+          </li>
+          <li>
+            <img src="images/process/step-2.jpg" width="720" height="540" loading="lazy" decoding="async" alt="Rebar and block foundations being formed">
+            <span class="step-no">02</span>
+            <h3>Permits &amp; foundations</h3>
+            <p>Approvals, site work, reinforced footings and slabs.</p>
+          </li>
+          <li>
+            <img src="images/process/step-3.jpg" width="720" height="540" loading="lazy" decoding="async" alt="Aerial view of roof framing on a coastal home">
+            <span class="step-no">03</span>
+            <h3>Structure &amp; envelope</h3>
+            <p>Block, framing, roofing and openings, built for the climate.</p>
+          </li>
+          <li>
+            <img src="images/process/step-4.jpg" width="720" height="540" loading="lazy" decoding="async" alt="Finished white coastal home with a front porch and palms">
+            <span class="step-no">04</span>
+            <h3>Finishes &amp; handover</h3>
+            <p>In-house millwork, interiors and a walkthrough before the keys.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <!-- ============ 4. PAST PROJECTS ============ -->
-    <section class="section" id="projects">
+    <section class="section section-alt" id="projects">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Our work</p>
@@ -172,8 +225,8 @@
         <!-- EDIT: one card per project. Cover thumb = images/projects/project-N-600.jpg.
              Clicking opens a slideshow of images/projects/<data-set>/01.jpg ... NN.jpg, where NN = data-count. -->
         <ul class="gallery">
-          <li><a href="images/projects/muskoka/01.jpg" data-set="muskoka" data-count="15">
-            <img src="images/projects/project-1-600.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Timber great room in a Muskoka lake house">
+          <li class="featured"><a href="images/projects/muskoka/01.jpg" data-set="muskoka" data-count="15">
+            <img src="images/projects/project-1-600.jpg" srcset="images/projects/project-1-600.jpg 600w, images/projects/project-1-1200.jpg 1200w" sizes="(min-width: 960px) 760px, 100vw" width="600" height="450" loading="lazy" decoding="async" alt="Timber great room in a Muskoka lake house">
             <span class="count">15 photos</span>
             <span class="caption"><strong>Muskoka Lakefront Homes</strong> Muskoka, Ontario</span></a></li>
           <li><a href="images/projects/bahamas-homes/01.jpg" data-set="bahamas-homes" data-count="6">
@@ -194,12 +247,12 @@
             <span class="caption"><strong>Ground-Up Construction</strong> Foundations, block, framing &amp; roofing</span></a></li>
           <li><a href="images/projects/renders/01.jpg" data-set="renders" data-count="4">
             <img src="images/projects/project-6-600.jpg" width="600" height="450" loading="lazy" decoding="async" alt="Rendering of a marble kitchen">
-            <span class="count">4 photos</span>
+            <span class="count">4 renderings</span>
             <span class="caption"><strong>Design &amp; Renderings</strong> Pre-construction visualisation</span></a></li>
         </ul>
 
-        <!-- Testimonials strip. EDIT the quotes, or delete this whole <div> if there are none yet. -->
-        <div class="testimonials">
+        <!-- Testimonials strip. EDIT the quotes. Any quote still in [brackets] is hidden automatically. -->
+        <div class="testimonials" data-auto-hide-children>
           <figure>
             <blockquote>“[Short client quote about quality, timing or communication.]”</blockquote>
             <figcaption>[Client Name], [Project / Company]</figcaption>
@@ -255,8 +308,8 @@
         <a href="mailto:info@example.com">Email</a>
         <a href="https://wa.me/12425550100" target="_blank" rel="noopener">WhatsApp</a>
         <!-- EDIT: add or remove social links -->
-        <a href="#" target="_blank" rel="noopener">Facebook</a>
-        <a href="#" target="_blank" rel="noopener">Instagram</a>
+        <a href="#" target="_blank" rel="noopener" data-auto-hide>Facebook</a>
+        <a href="#" target="_blank" rel="noopener" data-auto-hide>Instagram</a>
       </nav>
       <p class="copyright">© <span id="year">2026</span> [Company Name]. All rights reserved.</p>
     </div>
@@ -272,6 +325,7 @@
     <button class="lb-close" aria-label="Close">×</button>
     <button class="lb-prev" aria-label="Previous photo">‹</button>
     <figure><img alt=""><figcaption></figcaption></figure>
+    <div class="lb-thumbs" aria-label="All photos in this project"></div>
     <button class="lb-next" aria-label="Next photo">›</button>
   </dialog>
 

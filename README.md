@@ -6,6 +6,7 @@ Plain HTML/CSS/JS. No build step. Open `index.html` in a browser to preview.
 - Every placeholder in `index.html` is in [square brackets] or next to an `<!-- EDIT -->` comment. Search for `[` and `EDIT`.
 - Phone/WhatsApp: update the number in 5 places (search `12425550100` and `555-0100`). Email: search `info@example.com`.
 - Map: Google Maps → search the address → Share → Embed a map → copy the `src` URL into the `<iframe>`.
+- Stats, testimonials and social links marked `data-auto-hide` stay hidden while they still contain `[` or link to `#`. Fill them in and they appear on their own.
 - Accent colour: change `--accent` / `--accent-dark` at the top of `css/style.css`.
 - After going live, replace `https://www.example.com` in the `<head>` with the real domain (needed for link previews).
 

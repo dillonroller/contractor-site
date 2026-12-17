@@ -4,6 +4,20 @@
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 
+  // Hide anything that still holds a [placeholder] (fake stats, sample quotes) or a dead "#" link,
+  // so nothing made-up shows. It reappears on its own once real content is filled in.
+  function isPlaceholder(el) {
+    return el.textContent.indexOf("[") !== -1 || el.getAttribute("href") === "#";
+  }
+  document.querySelectorAll("[data-auto-hide]").forEach(function (el) {
+    if (isPlaceholder(el)) el.hidden = true;
+  });
+  document.querySelectorAll("[data-auto-hide-children]").forEach(function (box) {
+    var kids = Array.prototype.slice.call(box.children), shown = 0;
+    kids.forEach(function (k) { if (isPlaceholder(k)) k.hidden = true; else shown++; });
+    if (!shown) box.hidden = true;
+  });
+
   // Header: solid background after scrolling, mobile menu toggle
   var header = document.querySelector(".site-header");
   var toggle = document.querySelector(".nav-toggle");
@@ -27,7 +41,8 @@
   if (!box || !box.showModal || !links.length) return; // falls back to opening the cover photo directly
   var img = box.querySelector("img");
   var cap = box.querySelector("figcaption");
-  var photos = [], title = "", i = 0;
+  var strip = box.querySelector(".lb-thumbs");
+  var photos = [], thumbs = [], title = "", i = 0;
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function show(n) {
@@ -35,17 +50,51 @@
     img.src = photos[i];
     cap.innerHTML = title + ' <span class="lb-count">' + (i + 1) + " / " + photos.length + "</span>";
     if (photos.length > 1) new Image().src = photos[(i + 1) % photos.length]; // preload next
+    if (strip) {
+      Array.prototype.forEach.call(strip.children, function (b, k) {
+        b.classList.toggle("on", k === i);
+        if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+      });
+      var cur = strip.children[i];
+      if (cur) strip.scrollTo({ left: cur.offsetLeft - strip.clientWidth / 2 + cur.clientWidth / 2, behavior: "smooth" });
+    }
+  }
+  function buildStrip() {
+    if (!strip) return;
+    strip.innerHTML = "";
+    if (photos.length < 2) return;
+    thumbs.forEach(function (src, k) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", "Photo " + (k + 1) + " of " + photos.length);
+      var t = document.createElement("img");
+      t.src = src; t.alt = ""; t.width = 80; t.height = 60; t.loading = "lazy";
+      b.appendChild(t);
+      b.addEventListener("click", function () { show(k); });
+      strip.appendChild(b);
+    });
   }
   links.forEach(function (a) {
     a.addEventListener("click", function (e) {
       e.preventDefault();
       var set = a.dataset.set, count = parseInt(a.dataset.count, 10) || 1;
-      photos = [];
-      for (var k = 1; k <= count; k++) photos.push(set ? "images/projects/" + set + "/" + pad(k) + ".jpg" : a.href);
+      photos = []; thumbs = [];
+      for (var k = 1; k <= count; k++) {
+        photos.push(set ? "images/projects/" + set + "/" + pad(k) + ".jpg" : a.href);
+        thumbs.push(set ? "images/projects/" + set + "/thumbs/" + pad(k) + ".jpg" : a.href);
+      }
       title = a.querySelector(".caption").innerHTML;
       img.alt = a.querySelector("img").alt;
       box.classList.toggle("single", photos.length < 2);
+      buildStrip();
       show(0); box.showModal();
+    });
+  });
+  // "Where we build" cards open that market's slideshow
+  document.querySelectorAll("[data-open]").forEach(function (m) {
+    m.addEventListener("click", function (e) {
+      var card = document.querySelector('.gallery a[data-set="' + m.dataset.open + '"]');
+      if (card) { e.preventDefault(); card.click(); }
     });
   });
   box.querySelector(".lb-close").addEventListener("click", function () { box.close(); });
