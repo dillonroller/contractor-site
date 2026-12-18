@@ -357,3 +357,5 @@ p { margin: 0 0 1em; }
 
 /* Keep the logo crisp over the photo hero */
 .site-header .logo-img { filter: drop-shadow(0 1px 3px rgba(0,0,0,.35)); }
+.about-side .stats { grid-template-columns: repeat(2, 1fr); }
+.about-side .stats div { justify-content: flex-end; }
