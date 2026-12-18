@@ -335,3 +335,13 @@ p { margin: 0 0 1em; }
   .partners-list img { height: auto; max-height: 100%; max-width: 100%; }
   .logo-img { height: 54px; }
 }
+
+/* Contact without photo: heading left, details right on desktop */
+.contact-photo { display: none; }
+.contact-details .contact-list { margin-top: 0; }
+@media (min-width: 960px) {
+  .contact-grid { grid-template-columns: 1fr 1fr; align-items: center; }
+  .contact-details { padding: 2.25rem 2.5rem; border: 1px solid rgba(255,255,255,.1); border-radius: var(--radius); background: rgba(255,255,255,.03); }
+  .contact-details .contact-list { gap: 1.4rem; }
+}
+@media (max-width: 959px) { .contact-grid { gap: 1.5rem; } }
