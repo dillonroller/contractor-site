@@ -290,3 +290,7 @@ p { margin: 0 0 1em; }
 .partners-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 3rem; }
 .partners-list img { height: 44px; width: auto; opacity: .85; transition: opacity .2s; }
 .partners-list img:hover { opacity: 1; }
+
+/* Client logo (white-text version for dark backgrounds) */
+.logo-img { height: 50px; width: auto; display: block; }
+@media (min-width: 960px) { .logo-img { height: 60px; } }
