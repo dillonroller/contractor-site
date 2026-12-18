@@ -303,7 +303,7 @@ p { margin: 0 0 1em; }
   .section-head { margin-bottom: 1.5rem; }
   h2 { font-size: 2rem; }
   .about-grid { gap: 1.75rem; }
-  .about-photo img { aspect-ratio: 1 / 1; object-position: 50% 55%; }
+  .about-photo img { aspect-ratio: 1 / 1; object-position: 50% 50%; }
   .values { gap: .7rem; margin-top: 1.1rem; }
   .stats { margin-top: 1.5rem; }
   .stats div { padding: 1rem .75rem; }
