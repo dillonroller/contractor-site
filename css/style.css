@@ -330,5 +330,8 @@ p { margin: 0 0 1em; }
   .track-list strong { font-size: 1.2rem; }
   .contact-grid { gap: 0; }
   .contact-photo { display: none; }
-  .partners-list img { height: 40px; }
+  .partners-list { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; width: 100%; }
+  .partners-list li { display: flex; align-items: center; justify-content: center; height: 74px; padding: .45rem; }
+  .partners-list img { height: auto; max-height: 100%; max-width: 100%; }
+  .logo-img { height: 54px; }
 }
