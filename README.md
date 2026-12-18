@@ -45,5 +45,5 @@ Then tick "Enforce HTTPS" once it appears.
 DNS can take from a few minutes up to 24 hours. HTTPS is free and automatic on both.
 
 ## Photo credits
-- Hero / link-preview image: "people in beach during daytime" by Ibrahim Mushan, https://unsplash.com/photos/mOzK0szFHTQ (Maldives). Free under the Unsplash License (https://unsplash.com/license): commercial use allowed, no attribution required. Credit kept here as a courtesy.
+- Hero / link-preview image: "Sea oats blowing in the wind on a sandy beach" by Jennifer Hardman, https://unsplash.com/photos/g1-nbV4vVY0 (Dunedin, Florida). Free under the Unsplash License (https://unsplash.com/license): commercial use allowed, no attribution required. Credit kept here as a courtesy.
 - All other photos are the client's own.
