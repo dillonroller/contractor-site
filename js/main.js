@@ -18,6 +18,15 @@
     if (!shown) box.hidden = true;
   });
 
+  // Logo goes to the very top (the header is fixed, so a plain #top link doesn't scroll)
+  document.querySelectorAll('a.logo[href="#top"]').forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+    });
+  });
+
   // Header: solid background after scrolling, mobile menu toggle
   var header = document.querySelector(".site-header");
   var toggle = document.querySelector(".nav-toggle");
