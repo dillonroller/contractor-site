@@ -354,3 +354,6 @@ p { margin: 0 0 1em; }
   .about-grid { grid-template-columns: 1.15fr 1fr; gap: 5rem; align-items: start; }
   .about-side { padding-top: 3.2rem; }
 }
+
+/* Keep the logo crisp over the photo hero */
+.site-header .logo-img { filter: drop-shadow(0 1px 3px rgba(0,0,0,.35)); }
